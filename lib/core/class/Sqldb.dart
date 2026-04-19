@@ -20,14 +20,41 @@ class SQLDB {
     Database mydb = await openDatabase(
       path,
       onCreate: _onCreate,
-      version: 1,
+      version: 2,
       onUpgrade: _onUpgrade,
     );
     return mydb;
   }
 
   Future<void> _onUpgrade(Database db, int oldversion, int newVersion) async {
-    print("_onUpgrade ===============");
+    print("_onUpgrade: from v$oldversion to v$newVersion ===============");
+
+    // ─── v1 → v2 : إضافة جدول البائعين ───
+    if (oldversion < 2) {
+      await db.execute('''
+        CREATE TABLE IF NOT EXISTS sellers(
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          user_id INTEGER NOT NULL,
+          name TEXT NOT NULL,
+          phone TEXT,
+          email TEXT,
+          password TEXT,
+          created_at TEXT,
+          updated_at TEXT
+        )
+      ''');
+      print('sellers table created in upgrade to v2');
+      await db.execute('ALTER TABLE sales ADD COLUMN seller_id INTEGER');
+      await db.execute('ALTER TABLE invoies ADD COLUMN seller_id INTEGER')
+      print('seller_id column added to sales in upgrade to v2');
+    }
+
+    // ─── v2 → v3 : إضافة عمود seller_id لجدول sales ───
+    // if (oldversion < 3) {
+    // }
+
+    // ─── v3 → v4 : ضف هنا التغييرات القادمة ───
+    // if (oldversion < 4) { ... }
   }
 
   Future<void> _onCreate(Database db, int version) async {
@@ -161,6 +188,7 @@ class SQLDB {
         product_name TEXT,
         product_price_purchase REAL DEFAULT 0,
         user_id INTEGER NOT NULL,
+        seller_id INTEGER,
         quantity INTEGER DEFAULT 1,
         unit_price REAL DEFAULT 0,
         subtotal REAL DEFAULT 0,
@@ -170,6 +198,22 @@ class SQLDB {
         updated_at TEXT
       );
     ''');
+
+    /// جدول البائعين (v2)
+    batch.execute('''
+    CREATE TABLE sellers(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      uuid TEXT UNIQUE,
+      user_id INTEGER NOT NULL,
+      name TEXT NOT NULL,
+      phone TEXT,
+      email TEXT,
+      password TEXT,
+      is_delete INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT,
+      updated_at TEXT
+    )
+  ''');
 
     // ==============================
     // جداول خاصة بالمزامنة
@@ -200,7 +244,7 @@ class SQLDB {
 
     await batch.commit();
     print(
-        'Database and tables (with sync) created successfully ======================');
+        'Database and tables (with sync) created successfully - v2 ======================');
   }
 
   // CRUD METHODS =============================================

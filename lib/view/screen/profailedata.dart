@@ -67,6 +67,11 @@ class Profailedata extends StatelessWidget {
                           iconData: Icons.local_mall_outlined,
                         ),
                         Custemcartbutton(
+                          ontap: () => controller.Gotosaler(),
+                          Title: "Saler".tr,
+                          iconData: Icons.people_outline,
+                        ),
+                        Custemcartbutton(
                           ontap: () => controller.GotoDealer(),
                           Title: "Dealer".tr,
                           iconData: Icons.business_center_outlined,

@@ -4,6 +4,7 @@ import 'package:Silaaty/view/screen/Auth/Forget%20Password/VeriFiyCode.dart';
 import 'package:Silaaty/view/screen/Auth/Signup.dart';
 import 'package:Silaaty/view/screen/Auth/VeriFyCodeSignUp.dart';
 import 'package:Silaaty/view/screen/Auth/checkEmail.dart';
+import 'package:Silaaty/view/screen/Salers/EditSaler.dart';
 import 'package:Silaaty/view/screen/Statistice/CustomerSales.dart';
 import 'package:Silaaty/view/screen/Statistice/LowStock.dart';
 import 'package:Silaaty/view/screen/Statistice/StockValue.dart';
@@ -48,6 +49,9 @@ import 'view/screen/Dealer/Editdealer.dart';
 import 'view/screen/RessetPassword/ForgenPassWordSetting.dart';
 import 'view/screen/RessetPassword/ResetPasswordSetting.dart';
 import 'view/screen/RessetPassword/Resset.dart';
+import 'view/screen/Salers/AddSaler.dart';
+import 'view/screen/Salers/DitailsSaler.dart';
+import 'view/screen/Salers/saler.dart';
 import 'view/screen/SplashScreen.dart';
 import 'view/screen/Statistice/PublicFinance.dart';
 import 'view/screen/Statistice/StatisticeReports.dart';
@@ -127,5 +131,12 @@ List<GetPage<dynamic>> routes = [
   GetPage(name: Approutes.stockbalance, page: () => Stockbalance()),
   GetPage(name: Approutes.stockvalue, page: () => Stockvalue()),
   GetPage(name: Approutes.supplierreports, page: () => Supplierreports()),
-  GetPage(name: Approutes.subscriptionExpiredPage, page: () => SubscriptionExpiredPage()),
+  GetPage(
+      name: Approutes.subscriptionExpiredPage,
+      page: () => SubscriptionExpiredPage()),
+
+  GetPage(name: Approutes.saler, page: () => Saler()),
+  GetPage(name: Approutes.detailsaler, page: () => DitailsSaler()),
+  GetPage(name: Approutes.addSaler, page: () => AddSaler()),
+  GetPage(name: Approutes.editsaler, page: () => EditSaler()),
 ];

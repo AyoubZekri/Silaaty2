@@ -67,6 +67,11 @@ class Approutes {
   static const String stockbalance = "/Stockbalance";
   static const String stockvalue = "/Stockvalue";
   static const String supplierreports = "/Supplierreports";
+  static const String saler = "/saler";
+  static const String detailsaler = "/detailsaler";
+  static const String addSaler = "/addSaler";
+  static const String editsaler = "/editsaler";
+
 
 
 

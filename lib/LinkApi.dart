@@ -66,6 +66,9 @@ class Applink {
   static const String deleteNotification = "$server/Notification/delete";
 
 
+  static const String addSaler = "$server/sallers/add";
+  static const String editSaler = "$server/sallers/update";
+  static const String deleteSaler = "$server/sallers/delete";
 
 
 }

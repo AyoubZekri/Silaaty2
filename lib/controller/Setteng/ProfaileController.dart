@@ -3,8 +3,6 @@ import 'package:Silaaty/core/services/Services.dart';
 import 'package:get/get.dart';
 
 class Profailecontroller extends GetxController {
-
-
   GotoSetting() {
     Get.toNamed(Approutes.Setteng);
   }
@@ -23,6 +21,12 @@ class Profailecontroller extends GetxController {
 
   GotoDealer() {
     Get.toNamed(Approutes.Dealer, arguments: {
+      "type": 1,
+    });
+  }
+
+  Gotosaler() {
+    Get.toNamed(Approutes.saler, arguments: {
       "type": 1,
     });
   }
